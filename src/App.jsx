@@ -81,6 +81,20 @@ function App() {
   const [tenure, setTenure] = useState(20);
   const [prepayments, setPrepayments] = useState({});
 
+  // Input validation handlers
+  const handleLoanAmountChange = (e) => {
+    const value = e.target.value;
+    setLoanAmount(value === '' ? 1 : Math.max(1, Number(value)));
+  };
+  const handleInterestRateChange = (e) => {
+    const value = e.target.value;
+    setInterestRate(value === '' ? 0.01 : Math.max(0.01, Number(value)));
+  };
+  const handleTenureChange = (e) => {
+    const value = e.target.value;
+    setTenure(value === '' ? 1 : Math.max(1, Number(value)));
+  };
+
   const n = tenure * 12;
   const r = interestRate / 12 / 100;
   const emi = calculateEMI(loanAmount, r, n);
@@ -96,7 +110,7 @@ function App() {
 
   // Handlers
   const handlePrepaymentChange = (year, value) => {
-    setPrepayments({ ...prepayments, [year]: value });
+    setPrepayments({ ...prepayments, [year]: value === '' ? 0 : Number(value) });
   };
 
   return (
@@ -107,19 +121,19 @@ function App() {
           <label>Loan Amount (Rs.)</label>
           <input
             type="number"
-            min="0"
+            min="1"
             value={loanAmount}
-            onChange={e => setLoanAmount(Number(e.target.value))}
+            onChange={handleLoanAmountChange}
           />
         </div>
         <div className="emi-input-group">
           <label>Interest Rate (% p.a.)</label>
           <input
             type="number"
-            min="0"
+            min="0.01"
             step="0.01"
             value={interestRate}
-            onChange={e => setInterestRate(Number(e.target.value))}
+            onChange={handleInterestRateChange}
           />
         </div>
         <div className="emi-input-group">
@@ -128,7 +142,7 @@ function App() {
             type="number"
             min="1"
             value={tenure}
-            onChange={e => setTenure(Number(e.target.value))}
+            onChange={handleTenureChange}
           />
         </div>
       </div>
@@ -155,33 +169,7 @@ function App() {
         </div>
       </div>
 
-      <div className="emi-prepayment">
-        <h2>Loan Repayment Summary & Prepayments</h2>
-        <table className="emi-table emi-prepay-table">
-          <thead>
-            <tr>
-              <th>Year</th>
-              <th>Prepayment (Rs.)</th>
-            </tr>
-          </thead>
-          <tbody>
-            {Array.from({ length: tenure }, (_, i) => (
-              <tr key={i + 1}>
-                <td>{i + 1}</td>
-                <td>
-                  <input
-                    type="number"
-                    min="0"
-                    value={prepayments[i + 1] || ''}
-                    onChange={e => handlePrepaymentChange(i + 1, e.target.value)}
-                    className="emi-prepay-input"
-                  />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+
 
       <div className="emi-schedule">
         <h2>Loan Repayment Schedule (Yearly)</h2>
@@ -209,7 +197,15 @@ function App() {
                   <td>₹ {formatNumber(row.principalOutstanding)}</td>
                   <td>₹ {formatNumber(row.cumulativeInterest)}</td>
                   <td>₹ {formatNumber(row.cumulativePrincipal)}</td>
-                  <td>₹ {formatNumber(row.prepayment)}</td>
+                  <td>
+                    <input
+                      type="number"
+                      min="0"
+                      value={prepayments[row.year] || ''}
+                      onChange={e => handlePrepaymentChange(row.year, e.target.value)}
+                      className="emi-prepay-input"
+                    />
+                  </td>
                 </tr>
               ))}
             </tbody>
