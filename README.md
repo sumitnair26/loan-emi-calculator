@@ -1,12 +1,57 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Loan EMI Calculator
 
-Currently, two official plugins are available:
+An interactive web application to calculate your loan EMI, total interest, and view a detailed yearly repayment schedule. Built with React and Vite.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## Expanding the ESLint configuration
+- Calculate EMI (Equated Monthly Installment) for any loan amount, interest rate, and tenure
+- Enter yearly prepayments to see how they impact your loan
+- View yearly breakdown of principal, interest, prepayments, and outstanding balance
+- Clean, responsive UI
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Getting Started
+
+### Prerequisites
+- Node.js (v18 or above recommended)
+- npm
+
+### Installation
+
+1. Clone the repository:
+	```sh
+	git clone https://github.com/sumitnair26/loan-emi-calculator.git
+	cd loan-emi-calculator
+	```
+2. Install dependencies:
+	```sh
+	npm install
+	```
+3. Start the development server:
+	```sh
+	npm run dev
+	```
+4. Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+## Usage
+
+1. Enter the loan amount, interest rate, and tenure (in years).
+2. Optionally, enter prepayment amounts for any year.
+3. View the EMI, total interest, and repayment schedule update instantly.
+
+## Project Structure
+
+- `src/App.jsx` - Main React component with all logic and UI
+- `src/App.css` - Styles
+- `public/` - Static assets
+- `index.html` - App entry point
+
+## Build for Production
+
+```sh
+npm run build
+```
+
+## License
+
+MIT
