@@ -76,15 +76,14 @@ function formatNumber(num) {
 }
 
 function App() {
-  const [loanAmount, setLoanAmount] = useState(5014000);
+  const [loanAmountInput, setLoanAmountInput] = useState('5014000');
   const [interestRate, setInterestRate] = useState(7.85);
   const [tenure, setTenure] = useState(20);
   const [prepayments, setPrepayments] = useState({});
 
   // Input validation handlers
   const handleLoanAmountChange = (e) => {
-    const value = e.target.value;
-    setLoanAmount(value === '' ? 1 : Math.max(1, Number(value)));
+    setLoanAmountInput(e.target.value);
   };
   const handleInterestRateChange = (e) => {
     const value = e.target.value;
@@ -95,6 +94,8 @@ function App() {
     setTenure(value === '' ? 1 : Math.max(1, Number(value)));
   };
 
+  // Parse loan amount for calculations, default to 0 if empty or invalid
+  const loanAmount = Number(loanAmountInput) > 0 ? Number(loanAmountInput) : 0;
   const n = tenure * 12;
   const r = interestRate / 12 / 100;
   const emi = calculateEMI(loanAmount, r, n);
@@ -122,7 +123,7 @@ function App() {
           <input
             type="number"
             min="1"
-            value={loanAmount}
+            value={loanAmountInput}
             onChange={handleLoanAmountChange}
           />
         </div>
