@@ -1,0 +1,146 @@
+
+.emi-app-container {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 2.5rem 2rem;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+  font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+}
+.emi-title {
+  text-align: center;
+  color: #1a2a3a;
+  margin-bottom: 2.5rem;
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.emi-inputs {
+  display: flex;
+  gap: 2.5rem;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+.emi-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 200px;
+}
+.emi-input-group label {
+  font-weight: 500;
+  color: #1a2a3a;
+  margin-bottom: 0.2rem;
+}
+.emi-input-group input {
+  padding: 0.6rem 1rem;
+  border: 1.5px solid #b0b6be;
+  border-radius: 8px;
+  font-size: 1.08rem;
+  outline: none;
+  transition: border 0.2s;
+  background: #fff;
+  color: #1a2a3a;
+}
+.emi-input-group input:focus {
+  border-color: #4f8cff;
+  background: #fff;
+}
+.emi-summary {
+  background: #f7fafd;
+  border-radius: 10px;
+  padding: 1.7rem 1.2rem;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+}
+.emi-summary h2 {
+  margin-top: 0;
+  color: #1a2a3a;
+  margin-bottom: 1.2rem;
+  font-size: 1.3rem;
+}
+.emi-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem 2.5rem;
+}
+.emi-summary-label {
+  display: block;
+  color: #6b7280;
+  font-size: 1.01rem;
+  margin-bottom: 0.2rem;
+}
+.emi-summary-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1a2a3a;
+}
+.emi-prepayment {
+  margin-bottom: 2.5rem;
+}
+.emi-prepay-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+  background: #f7fafd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.emi-prepay-table th, .emi-prepay-table td {
+  border: 1px solid #e5e7eb;
+  padding: 0.5rem 0.75rem;
+  text-align: center;
+  font-size: 1rem;
+}
+.emi-prepay-table th {
+  background: #e6f0fa;
+  color: #1a2a3a;
+  font-weight: 600;
+}
+.emi-prepay-input {
+  width: 110px;
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+  border: 1.5px solid #d1d5db;
+  font-size: 1rem;
+  background: #f8fafc;
+}
+.emi-prepay-input:focus {
+  border-color: #4f8cff;
+  background: #fff;
+}
+.emi-schedule {
+  margin-bottom: 2.5rem;
+}
+.emi-table-wrapper {
+  overflow-x: auto;
+}
+.emi-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  min-width: 900px;
+}
+.emi-table th, .emi-table td {
+  border: 1px solid #e5e7eb;
+  padding: 0.5rem 0.75rem;
+  text-align: center;
+  font-size: 0.99rem;
+}
+.emi-table th {
+  background: #e6f0fa;
+  color: #1a2a3a;
+  font-weight: 600;
+}
+.emi-footer {
+  text-align: center;
+  color: #6b7280;
+  margin-top: 2.5rem;
+  font-size: 1rem;
+  letter-spacing: 0.2px;
+}
